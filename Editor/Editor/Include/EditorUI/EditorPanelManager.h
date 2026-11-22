@@ -17,6 +17,7 @@ namespace Origin::Editor
     class EditorPanelManager
     {
     public:
+
 		bool Initialize(
             ProjectManager& projectManager, 
             GameModuleLoader& gameModuleLoader
@@ -37,5 +38,7 @@ namespace Origin::Editor
         std::vector<uint32_t> drawIndices_ = {};
         std::vector<IOffscreenRenderable*> offscreenPanels_ = {};
 		bool isDefaultLayoutSetup_ = false;
+        Renderer* renderer_ = nullptr;
+		Graphics* graphics_ = nullptr;
     };
 }

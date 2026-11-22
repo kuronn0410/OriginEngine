@@ -39,6 +39,8 @@ namespace Origin::Editor
 
 	bool EditorPanelManager::AddGamePanel(GameContext& gameContext, Graphics& graphics)
 	{
+		renderer_ = gameContext.renderer;
+		graphics_ = &graphics;
 		panels_.push_back(std::make_unique<GameViewPanel>(gameContext, graphics));
 		panels_.push_back(std::make_unique<SceneViewPanel>(gameContext, graphics));
 		for (size_t i = 0; i < panels_.size(); ++i)
@@ -59,6 +61,11 @@ namespace Origin::Editor
 	}
 	void EditorPanelManager::RenderOffscreen()
 	{
+		if(!renderer_ || !graphics_)
+		{
+			return;
+		}
+		renderer_->BeginFrame(graphics_->GetCommandList(), graphics_->GetSRVHeap());
 		for (auto* panel : offscreenPanels_)
 		{
 			panel->RenderOffscreen();

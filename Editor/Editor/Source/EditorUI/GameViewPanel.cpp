@@ -20,7 +20,8 @@ namespace Origin::Editor
 		gameContext_.sceneManager->Update();
 		// ③ graphics_.BeginOffscreenRender()
 		graphics_.BeginOffscreenRender(*offscreenRenderTarget);
-		gameContext_.renderer->BeginFrame(graphics_.GetCommandList(), graphics_.GetSRVHeap());
+		//gameContext_.renderer->BeginFrame(graphics_.GetCommandList(), graphics_.GetSRVHeap());
+		gameContext_.sceneManager->SetSceneCamera(*gameContext_.renderer);
 		gameContext_.sceneManager->Render(*gameContext_.renderer);
 		// ④ graphics_.EndOffscreenRender()
 		graphics_.EndOffscreenRender(*offscreenRenderTarget);

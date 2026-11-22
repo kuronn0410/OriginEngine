@@ -23,6 +23,7 @@ namespace Game
         {
         }
         bool Initialize(Origin::Graphics& graphics);
+		void  SetCamera(Origin::Renderer& renderer) override;
         void Update() override;
         void Render(Origin::Renderer& renderer) override;
     private:

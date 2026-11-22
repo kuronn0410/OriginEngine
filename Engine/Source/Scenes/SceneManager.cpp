@@ -19,6 +19,14 @@ namespace Origin
         }
     }
 
+    void SceneManager::SetSceneCamera(Renderer& renderer)
+    {
+        if (currentScene_)
+        {
+            currentScene_->SetCamera(renderer);
+        }
+    }
+
     void SceneManager::Render(Renderer& renderer)
     {
         if (currentScene_)

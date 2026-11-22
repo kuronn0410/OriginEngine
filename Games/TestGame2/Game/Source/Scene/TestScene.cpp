@@ -106,9 +106,13 @@ namespace Game
 		return true;
 	}
 
+	void TestScene::SetCamera(Origin::Renderer& renderer)
+	{
+		renderer.SetCamera(camera_);
+	}
+
 	void TestScene::Render(Origin::Renderer& renderer)
 	{
-	   renderer.SetCamera(camera_);
 
 	   renderer.Draw(object1_);
 	   renderer.Draw(object2_);

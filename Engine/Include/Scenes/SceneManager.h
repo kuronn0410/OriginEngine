@@ -19,6 +19,7 @@ namespace Origin
 		}
 		void Update();
 		void ChangeScene(std::unique_ptr<Scene> scene);
+		void SetSceneCamera(Renderer& renderer);
 		void Render(Renderer& renderer);
 		void ClearScene(){currentScene_.reset();}
 	private:

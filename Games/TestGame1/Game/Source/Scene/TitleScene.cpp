@@ -1,13 +1,14 @@
 
 #include <Windows.h>//GetAsyncKeyState
 #include "include/Scene/TitleScene.h"
+#include "include/Scenes/SceneChangeRequest.h"
 #include "include/Graphics/Graphics.h"
 #include "include/Scene/GameSceneType.h"
-#include "include/Scenes/SceneChangeRequest.h"
 #include "include/Renderer/Render/Renderer.h"
-#include "include/Scene/GameResources.h"
 #include "include/Renderer/Mesh/MeshHandle.h"
+#include "include/Scene/GameResources.h"
 #include "include/Renderer/Object/RenderObject.h"
+
 
 namespace Game
 { 
@@ -41,9 +42,13 @@ namespace Game
 	    return true;
     }
 
+	void TitleScene::SetCamera(Origin::Renderer& renderer)
+	{
+		renderer.SetCamera(camera_);
+	}
+
     void TitleScene::Render(Origin::Renderer& renderer)
     {
-	    renderer.SetCamera(camera_);
 
         renderer.Draw(object_);
     }

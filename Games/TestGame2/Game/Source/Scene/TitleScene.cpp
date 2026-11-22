@@ -41,9 +41,13 @@ namespace Game
 	    return true;
     }
 
+    void TitleScene::SetCamera(Origin::Renderer& renderer)
+    {
+		renderer.SetCamera(camera_);
+    }
+
     void TitleScene::Render(Origin::Renderer& renderer)
     {
-	    renderer.SetCamera(camera_);
 
         renderer.Draw(object_);
     }

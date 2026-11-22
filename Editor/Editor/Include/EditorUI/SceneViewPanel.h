@@ -6,6 +6,7 @@
 #include "Include/Graphics/OffscreenRenderTargetManager.h"
 #include "Include/Graphics/OffscreenHandle.h" 
 #include "Include/EditorUI/IOffscreenRenderable.h"
+#include "Include/Renderer/Camera/Camera.h"
 namespace Origin::Editor
 {
     class SceneViewPanel :
@@ -22,9 +23,11 @@ namespace Origin::Editor
         bool Initialize() override;
         void Draw() override;
         void RenderOffscreen() override;
+        void Update();
     private:
         GameContext& gameContext_;
         OffscreenHandle offscreenHandle_;
         Graphics& graphics_;
+        Camera camera_; 
     };
 }
