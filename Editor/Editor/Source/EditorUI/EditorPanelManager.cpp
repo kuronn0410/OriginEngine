@@ -7,6 +7,7 @@
 /*===パネル=====*/
 #include "Include/EditorUI/GameViewPanel.h"
 #include "Include/EditorUI/SceneViewPanel.h"
+#include "Include/EditorUI/SceneEditorPanel.h"
 #include "Include/EditorUI/DesignSupportPanel.h"
 #include "Include/EditorUI/ProjectPanel.h"
 /*=============*/
@@ -43,6 +44,7 @@ namespace Origin::Editor
 		graphics_ = &graphics;
 		panels_.push_back(std::make_unique<GameViewPanel>(gameContext, graphics));
 		panels_.push_back(std::make_unique<SceneViewPanel>(gameContext, graphics));
+		panels_.push_back(std::make_unique<SceneEditorPanel>(gameContext));
 		for (size_t i = 0; i < panels_.size(); ++i)
 		{
 			panels_[i]->Initialize();
@@ -54,8 +56,10 @@ namespace Origin::Editor
 				offscreenPanels_.push_back(renderable);
 			}
 		}
+		AddDrawPanel(panels_.size() - 3);
 		AddDrawPanel(panels_.size() - 2);
 		AddDrawPanel(panels_.size() - 1);
+		
 
 		return true;
 	}
@@ -137,15 +141,32 @@ namespace Origin::Editor
 		);
 
 		// ⑥ 設計サポートとInspectorを右側へ
+		ImGuiID centerNodeId;
+
+		ImGuiID sceneEditorNodeId = ImGui::DockBuilderSplitNode(
+			rightNodeId,
+			ImGuiDir_Right,
+			0.36f,
+			nullptr,
+			&centerNodeId
+		);
+
+		// 中央側
 		ImGui::DockBuilderDockWindow(
 			"Design Support",
-			rightNodeId
+			centerNodeId
 		);
+
 		ImGui::DockBuilderDockWindow(
 			"ProjectPanel",
-			rightNodeId
-		);	
+			centerNodeId
+		);
 
+		// 右端
+		ImGui::DockBuilderDockWindow(
+			"Scene Editor",
+			sceneEditorNodeId
+		);
 		// ⑦ DockBuilderFinish()で確定
 		ImGui::DockBuilderFinish(dockspaceId);
 	}

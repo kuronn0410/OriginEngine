@@ -57,7 +57,22 @@ namespace Origin
        }
         return true;
     }
-
+    bool SceneManager::SaveUpdatedSceneObjectData(const SceneObjectData& data)
+    {
+		if (!currentScene_)
+		{
+			return false;
+		}
+		if (!currentScene_->GetSceneObjectManager()->SetSceneObjectData(data))
+		{
+			return false;
+		}
+		if (!sceneSerializer_.SaveScene(data))
+		{
+			return false;
+		}
+		return true;
+    }
     // JSONを読み込み、現在のSceneに反映
     bool SceneManager::ReloadCurrentSceneData()
     {

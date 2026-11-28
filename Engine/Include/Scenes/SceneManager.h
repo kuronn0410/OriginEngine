@@ -27,7 +27,7 @@ namespace Origin
 		Scene* GetCurrentScene() { return currentScene_.get(); }
 		// 現在のSceneの状態をJSONに保存
 		bool SaveCurrentScene();
-
+		bool SaveUpdatedSceneObjectData(const SceneObjectData& data);
 		// JSONを読み込み、現在のSceneに反映
 		bool ReloadCurrentSceneData();
 	private:
