@@ -13,7 +13,10 @@ namespace Origin
     public:
         void SetRenderObject(const RenderObject& renderObject);
 
-      
+		Transform GetTransform() const
+		{
+			return renderObject_.transform;
+		}
         Matrix4x4 GetWorldMatrix() const;
 
         const RenderObject& GetRenderObject()const;

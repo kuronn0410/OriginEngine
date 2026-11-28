@@ -2,12 +2,13 @@
 #include "Include/GameProject/GameProject.h"
 #include "Include/GameProject/GameProjectLoader.h"
 #include"Include/GameProject/ProjectStorage.h"
+#include "Include/SceneEditing/IProjectPathProvider.h"
 #include <filesystem> 
 #include <optional>
 namespace Origin::Editor
 {
 
-	class ProjectManager
+	class ProjectManager:public Origin::IProjectPathProvider
 	{
 	public:
 		//初期化
@@ -18,7 +19,11 @@ namespace Origin::Editor
 		bool LoadProject(const std::filesystem::path& directory);
 		void CloseProject() { currentProject_ = std::nullopt; } // Reset current project
 		/*===取得===*/
-		const GameProject* GetCurrentProject() const { return currentProject_ ? &(*currentProject_) : nullptr;}
+		const GameProject* GetCurrentProject() const { return currentProject_ ? &(*currentProject_) : nullptr; } 
+		std::filesystem::path GetCurrentProjectRootPath() const 
+		{ 
+			return currentProject_ ? currentProject_->rootPath : std::filesystem::path(); 
+		}
 		const std::vector<GameProject>& GetLoadedProjects() const { return loadedProjects_; }
 		//void  SetCurrentProjectId(size_t index);
 	private:

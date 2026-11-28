@@ -1,8 +1,11 @@
 #include <Windows.h>
 #include "Include/Graphics/Graphics.h"
 #include "Include/Window/Window.h"
+/*--シーン編集--*/
 #include "Include/Scenes/SceneManager.h"
 #include "include/Scenes/SceneChangeRequest.h"
+#include "include/SceneEditing/SceneSerializer.h"
+/*--レンダラー--*/
 #include "include/Renderer/Render/Renderer.h"
 #include "include/Renderer/Render/ShaderCompiler.h"
 #include "include/Graphics/Color.h"
@@ -18,6 +21,8 @@
 #include "Include/EditorUI/GameContext.h"
 #include "Include/Editor.h"
 #include <sal.h>
+/*----テスト----*/
+#include "include/SceneEditing/SceneSerializer.h"
 
 
 int WINAPI WinMain(
@@ -27,6 +32,7 @@ int WINAPI WinMain(
     _In_ int nCmdShow
 )
 {
+
 	Origin::WindowManager windowManager;
 	Origin::WindowHandle mainEditorWindowHandle
 		= windowManager.Create(hInstance, Origin::WindowDesc{ L"Editor Window", CW_USEDEFAULT, CW_USEDEFAULT,1600, 940, true, {} });
@@ -58,7 +64,11 @@ int WINAPI WinMain(
         return -1;
     }    
 
-    Origin::Editor::Editor editor(graphics, windowManager);
+   
+
+    Origin::SceneSerializer sceneSerializer;
+
+    Origin::Editor::Editor editor(graphics, windowManager, sceneSerializer);
     if(!editor.Initialize(
 		swapChainManager.GetBufferCount(editorWindowHandle),
         swapChainManager.GetRTVFormat(editorWindowHandle),
@@ -92,8 +102,7 @@ int WINAPI WinMain(
 		*graphics.GetDescriptorAllocator()
     );
 
-    Origin::SceneManager sceneManager(graphics);
-
+    Origin::SceneManager sceneManager(graphics, sceneSerializer);
     Origin::Editor::GameContext gameContext;
 
     gameContext.renderer = &renderer;

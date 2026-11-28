@@ -44,13 +44,11 @@ namespace Origin::Editor
 		/*----Cameraの更新------*/
 		if (GetAsyncKeyState(VK_RIGHT) & 0x8000)
 		{
-			//object1_.GetRenderObject().transform.rotation.y += 0.3f;
 			camera_.GetTransform().rotation.y += 0.3f;
 		}
 
 		if (GetAsyncKeyState(VK_LEFT) & 0x8000)
 		{
-			//object1_.GetRenderObject().transform.rotation.y -= 0.3f;
 			camera_.GetTransform().rotation.y -= 0.3f;
 		}
 

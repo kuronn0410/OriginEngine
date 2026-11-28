@@ -3,6 +3,7 @@
 #include "include/Renderer/Object/Object.h"
 #include "include/Renderer/Camera/Camera.h"
 #include "include/Scene/GameResources.h"
+#include "include/Scenes/SceneObjectManager.h"
 
 namespace Origin
 {
@@ -29,16 +30,17 @@ namespace Game
 		void SetCamera(Origin::Renderer& renderer) override;
 		void Update() override;
 		void Render(Origin::Renderer& renderer) override;
+		std::string GetSceneName() const override{
+			return sceneName_;
+		}
+		Origin::SceneObjectManager* GetSceneObjectManager() override
+		{
+			return &sceneObjectManager_;
+		}
 	private:
-		Origin::Object object1_;
-		Origin::Object object2_;
-		Origin::Object object3_;
-		Origin::Object wallobject1_;
-		Origin::Object wallobject2_;
-		Origin::Object wallobject3_;
-		Origin::Object wallobject4_;
-		Origin::Object wallobject5_;
+		Origin::SceneObjectManager sceneObjectManager_;
 		Origin::Camera camera_;
 		GameResources* gameResources_ = nullptr;
+		std::string sceneName_ = "TestScene";
 	};
 }

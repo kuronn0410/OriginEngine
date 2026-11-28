@@ -12,20 +12,27 @@
 #include "Include/Renderer/Resource/ResourceManager.h"
 #include "Include/Scenes/SceneChangeRequest.h"
 #include "Include/EditorUI/GameContext.h" 
+#include "Include/SceneEditing/SceneSerializer.h"
+#include "Include/Scenes/SceneManager.h"
 
 namespace Origin::Editor
 {
     class Editor
     {
     public:
-        explicit Editor(Graphics& graphics, WindowManager& windowManager) :
+        explicit Editor(
+            Graphics& graphics, 
+            WindowManager& windowManager, 
+            SceneSerializer& sceneSerializer
+        ) :
             graphics_(graphics),
             imguiRenderer_(
                 *graphics.GetDescriptorAllocator(),
                 *graphics.GetSRVHeap()
 
             ),
-            windowManager_(windowManager)
+            windowManager_(windowManager),
+            sceneSerializer_(sceneSerializer)
         {
         }
         bool Initialize(
@@ -41,19 +48,20 @@ namespace Origin::Editor
         void Draw();
         void Shutdown();
         void AddGamePanel(GameContext& gameContext);
-		//void SetGameContext(Renderer& renderer, SceneManager& sceneManager)
-		//{
-		//	gameContext_.renderer = &renderer;
-		//	gameContext_.sceneManager = &sceneManager;
-		//}
+        bool SceneSave(SceneObjectData sceneData);
+        std::vector<SceneObjectData> SceneLoad();
     private:
         Graphics& graphics_;
         ImGuiRenderer imguiRenderer_;
         WindowManager& windowManager_;
+        /**/
+		SceneSerializer& sceneSerializer_;
+		SceneManager* sceneManager_ = nullptr;
         WindowHandle windowHandle_;
         ProjectManager projectManager_;
         EditorPanelManager editorPanelManager_;
 		GameModuleLoader gameModuleLoader_;
+
 		//GameContext gameContext_;
     };
 }

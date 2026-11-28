@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -160,9 +160,11 @@
     <ClCompile Include="Engine\Source\Renderer\Render\ShaderCompiler.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Texture\Texture.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Texture\TextureLoader.cpp" />
+    <ClCompile Include="Engine\Source\SceneEditing\SceneSerializer.cpp" />
     <ClCompile Include="Engine\Source\Scenes\SceneManager.cpp" />
     <ClCompile Include="Engine\Source\Graphics\Graphics.cpp" />
     <ClCompile Include="Engine\Source\Scenes\Scene.cpp" />
+    <ClCompile Include="Engine\Source\Scenes\SceneObjectManager.cpp" />
     <ClCompile Include="Engine\Source\Window\Window.cpp" />
     <ClCompile Include="Engine\Source\Scenes\SceneChangeRequest.cpp" />
     <ClCompile Include="Engine\Source\Window\WindowManager.cpp" />
@@ -205,9 +207,14 @@
     <ClInclude Include="Engine\Include\Renderer\Texture\TextureHandle.h" />
     <ClInclude Include="Engine\Include\Renderer\Texture\TextureLoader.h" />
     <ClInclude Include="Engine\Include\Renderer\Texture\TextureUploadData.h" />
+    <ClInclude Include="Engine\Include\SceneEditing\IProjectPathProvider.h" />
+    <ClInclude Include="Engine\Include\SceneEditing\SceneObjectData.h" />
+    <ClInclude Include="Engine\Include\SceneEditing\SceneSerializer.h" />
     <ClInclude Include="Engine\Include\Scenes\ISceneFactory.h" />
     <ClInclude Include="Engine\Include\Scenes\Scene.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneManager.h" />
+    <ClInclude Include="Engine\Include\Scenes\SceneObjectEntry.h" />
+    <ClInclude Include="Engine\Include\Scenes\SceneObjectManager.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneType.h" />
     <ClInclude Include="Engine\Include\Window\Window.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneChangeRequest.h" />

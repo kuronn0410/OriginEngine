@@ -146,26 +146,11 @@ namespace Origin::Editor
 
         ImGui::BeginDisabled(selectedProject == nullptr);
 
-        //if (ImGui::Button("Open Game", ImVec2(-1, 42)))
-        //{
-        //    if (selectedProject)
-        //    {
-        //        if (gameModuleLoader_.Load(
-        //            selectedProject->gameDllPath))
-        //        {
-        //            // InitializeGame()の戻り値仕様は要確認
-        //            gameModuleLoader_.InitializeGame();
-        //        }
-        //        else
-        //        {
-        //            // TODO: DLL読み込み失敗の表示
-        //        }
-        //    }
-        //}
         if (ImGui::Button("Open Game", ImVec2(-1, 42)))
         {
             if (selectedProject)
             {
+                //ここでゲームのプロジェクトをロード登録する
                 gameModuleLoader_.RequestOpen(selectedProject->gameDllPath);
             }
         }

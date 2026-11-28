@@ -1,9 +1,11 @@
 #pragma once
 //class Graphics;
+#include <string>
 
 namespace Origin
 {
 	class SceneChangeRequest;
+	class SceneObjectManager;	
 	class Renderer;
 	class Graphics;
 }
@@ -24,7 +26,10 @@ namespace Origin
 		virtual void SetCamera(Renderer& renderer) = 0;
 		virtual void Update() = 0;
 		virtual void Render(Renderer& renderer) = 0;
+		virtual std::string GetSceneName() const = 0;
+		virtual Origin::SceneObjectManager* GetSceneObjectManager() = 0;
 	protected:
 		Origin::SceneChangeRequest& sceneRequest_;
+
 	};
 }

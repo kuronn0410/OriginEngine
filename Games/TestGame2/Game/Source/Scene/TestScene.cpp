@@ -22,7 +22,7 @@ namespace Game
 		{ 0.0f, 90.0f, 0.0f },//R
 		{ 0.5f, 0.5f, 0.5f }//S
 		};
-		object1_.SetRenderObject(renderObject1);
+		sceneObjectManager_.AddObject(renderObject1, 1);
 
 		//2
 		Origin::RenderObject renderObject2;
@@ -33,7 +33,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 0.5f, 0.5f, 0.5f }//S
 		};
-		object2_.SetRenderObject(renderObject2);
+		sceneObjectManager_.AddObject(renderObject2, 2);
 
 		//3
 		Origin::RenderObject renderObject3;
@@ -44,7 +44,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 10.5f, 0.2f, 10.5f }//S
 		};
-		object3_.SetRenderObject(renderObject3);
+		sceneObjectManager_.AddObject(renderObject3, 3);
 
 		//4
 		Origin::RenderObject wallrenderObject;
@@ -55,7 +55,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 0.2f, 5.0f, 1.0f }//S
 		};
-		wallobject1_.SetRenderObject(wallrenderObject);
+		sceneObjectManager_.AddObject(wallrenderObject, 4);
 
 		//5
 		wallrenderObject.transform = {
@@ -63,7 +63,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 0.2f, 5.0f, 1.0f }//S
 		};
-		wallobject2_.SetRenderObject(wallrenderObject);
+		sceneObjectManager_.AddObject(wallrenderObject, 5);
 
 		//6
 		wallrenderObject.transform = {
@@ -71,7 +71,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 8.0f, 5.0f, 0.2f }//S
 		};
-		wallobject3_.SetRenderObject(wallrenderObject);
+		sceneObjectManager_.AddObject(wallrenderObject, 6);
 
 		//7
 		wallrenderObject.transform = {
@@ -79,7 +79,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 4.0f, 5.0f, 0.2f }//S
 		};
-		wallobject4_.SetRenderObject(wallrenderObject);
+		sceneObjectManager_.AddObject(wallrenderObject, 7);
 
 		//8
 		wallrenderObject.transform = {
@@ -87,7 +87,7 @@ namespace Game
 			{ 0.0f, 0.0f, 0.0f },//R
 			{ 4.0f, 5.0f, 0.2f }//S
 		};
-		wallobject5_.SetRenderObject(wallrenderObject);
+		sceneObjectManager_.AddObject(wallrenderObject, 8);
 
 		/*--------Cameraの初期化----------*/
 		camera_.SetTransform({
@@ -114,14 +114,14 @@ namespace Game
 	void TestScene::Render(Origin::Renderer& renderer)
 	{
 
-	   renderer.Draw(object1_);
-	   renderer.Draw(object2_);
-	   renderer.Draw(object3_);
-	   renderer.Draw(wallobject1_);
-	   renderer.Draw(wallobject2_);
-	   renderer.Draw(wallobject3_);
-	   renderer.Draw(wallobject4_);
-	   renderer.Draw(wallobject5_);
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(1));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(2));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(3));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(4));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(5));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(6));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(7));
+	   renderer.Draw(*sceneObjectManager_.GetObjectById(8));
 	}
 
 	void TestScene::Update()
@@ -129,13 +129,13 @@ namespace Game
 		/*----Cameraの更新------*/
 		if (GetAsyncKeyState(VK_RIGHT) & 0x8000)
 		{
-			object1_.GetRenderObject().transform.rotation.y += 0.3f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.rotation.y += 0.3f;
 			camera_.GetTransform().rotation.y += 0.3f;
 		}
 
 		if (GetAsyncKeyState(VK_LEFT) & 0x8000)
 		{
-			object1_.GetRenderObject().transform.rotation.y -= 0.3f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.rotation.y -= 0.3f;
 			camera_.GetTransform().rotation.y -= 0.3f;
 		}
 
@@ -161,22 +161,22 @@ namespace Game
 		//移動
 		if (GetAsyncKeyState('W') & 0x8000)
 		{
-			object1_.GetRenderObject().transform.position.z += 0.1f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.position.z += 0.1f;
 			camera_.GetTransform().position.z += 0.1f;
 		}
 		if (GetAsyncKeyState('S') & 0x8000)
 		{
-			object1_.GetRenderObject().transform.position.z -= 0.1f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.position.z -= 0.1f;
 			camera_.GetTransform().position.z -= 0.1f;
 		}
 		if (GetAsyncKeyState('A') & 0x8000)
 		{
-			object1_.GetRenderObject().transform.position.x -= 0.1f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.position.x -= 0.1f;
 			camera_.GetTransform().position.x -= 0.1f;
 		}
 		if (GetAsyncKeyState('D') & 0x8000)
 		{
-			object1_.GetRenderObject().transform.position.x += 0.1f;
+			sceneObjectManager_.GetRenderObjectById(1).transform.position.x += 0.1f;
 			camera_.GetTransform().position.x += 0.1f;
 		}
 

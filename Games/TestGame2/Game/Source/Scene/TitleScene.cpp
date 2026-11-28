@@ -22,7 +22,8 @@ namespace Game
             { 0.0f, 180.0f, -90.0f },//R
             { 0.9f, 16.0f, 1.5f }//S
         };
-        object_.SetRenderObject(renderObject1);
+		sceneObjectManager_.AddObject(renderObject1, 1);
+        //object_.SetRenderObject(renderObject1);
 
 
         /*--------Cameraの初期化----------*/
@@ -49,7 +50,7 @@ namespace Game
     void TitleScene::Render(Origin::Renderer& renderer)
     {
 
-        renderer.Draw(object_);
+        renderer.Draw(*sceneObjectManager_.GetObjectById(1));
     }
 
     void TitleScene::Update()
