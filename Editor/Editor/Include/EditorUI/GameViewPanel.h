@@ -25,5 +25,6 @@ namespace Origin::Editor
         GameContext& gameContext_;
 		OffscreenHandle offscreenHandle_;
         Graphics& graphics_;
+        bool isPlaying_ = false;
     };
 }

@@ -29,5 +29,6 @@ namespace Origin::Editor
         OffscreenHandle offscreenHandle_;
         Graphics& graphics_;
         Camera camera_; 
+        bool isEditing_ = true; 
     };
 }

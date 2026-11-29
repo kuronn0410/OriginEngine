@@ -17,7 +17,11 @@ namespace Origin::Editor
 		{
 			return;
 		}
-		gameContext_.sceneManager->Update();
+		//一時的な再生状態の管理
+		if (isPlaying_)
+		{
+			gameContext_.sceneManager->Update();
+		}
 		// ③ graphics_.BeginOffscreenRender()
 		graphics_.BeginOffscreenRender(*offscreenRenderTarget);
 		//gameContext_.renderer->BeginFrame(graphics_.GetCommandList(), graphics_.GetSRVHeap());
@@ -29,7 +33,17 @@ namespace Origin::Editor
 	void GameViewPanel::Draw()
 	{
 		ImGui::Begin("Game View");
+		if (ImGui::Button("Play"))
+		{
+			isPlaying_ = true;
+		}
 
+		ImGui::SameLine();
+
+		if (ImGui::Button("Pause"))
+		{
+			isPlaying_ = false;
+		}
 		// ① HandleからRenderTargetを取得
 		OffscreenRenderTarget* target = gameContext_.offscreenRenderTargetManager->GetOffscreenRenderTarget(offscreenHandle_);	
 		if (target)

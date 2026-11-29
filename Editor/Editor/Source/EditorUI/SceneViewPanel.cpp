@@ -1,6 +1,8 @@
 #include "Include/EditorUI/SceneViewPanel.h"
 #include "External/imgui/imgui.h"
 #include <d3d12.h>
+#include <DirectXMath.h>
+#include <algorithm>
 namespace Origin::Editor
 {
 	bool SceneViewPanel::Initialize()
@@ -28,7 +30,10 @@ namespace Origin::Editor
 		{
 			return;
 		}
-		Update();
+		if(isEditing_)
+		{
+			Update();
+		}
 		// ③ graphics_.BeginOffscreenRender()
 		graphics_.BeginOffscreenRender(*offscreenRenderTarget);
 		//gameContext_.renderer->BeginFrame(graphics_.GetCommandList(), graphics_.GetSRVHeap());
@@ -64,17 +69,45 @@ namespace Origin::Editor
 
 		if (GetAsyncKeyState(VK_SPACE) & 0x8000)
 		{
-			camera_.GetTransform().rotation.x += 0.1f;
+			camera_.GetTransform().rotation.x += 0.4f;
 		}
 		if (GetAsyncKeyState(VK_SHIFT) & 0x8000)
 		{
-			camera_.GetTransform().rotation.x -= 0.1f;
+			camera_.GetTransform().rotation.x -= 0.4f;
 		}
+		//移動
+		if (GetAsyncKeyState('W') & 0x8000)
+		{
+			camera_.GetTransform().position.z += 0.1f;
+		}
+		if (GetAsyncKeyState('S') & 0x8000)
+		{
+			camera_.GetTransform().position.z -= 0.1f;
+		}
+		if (GetAsyncKeyState('A') & 0x8000)
+		{
+			camera_.GetTransform().position.x -= 0.1f;
+		}
+		if (GetAsyncKeyState('D') & 0x8000)
+		{
+			camera_.GetTransform().position.x += 0.1f;
+		}
+
 	}
 	void SceneViewPanel::Draw()
 	{
 		ImGui::Begin("Scene View");
+		if (ImGui::Button("Edit"))
+		{
+			isEditing_ = true;
+		}
 
+		ImGui::SameLine();
+
+		if (ImGui::Button("Pause"))
+		{
+			isEditing_ = false;
+		}
 		// ① HandleからRenderTargetを取得
 		OffscreenRenderTarget* target = gameContext_.offscreenRenderTargetManager->GetOffscreenRenderTarget(offscreenHandle_);
 		if (target)

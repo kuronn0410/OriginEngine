@@ -148,7 +148,6 @@ int WINAPI WinMain(
 
         if (windowManager.Exists(mainEditorWindowHandle))
         {
-            sceneManager.Update();
             graphics.BeginCommands();
             graphics.BeginWindowRender(Color(0.65f, 0.65f, 0.65f, 1.0f), windowManager.GetHwnd(mainEditorWindowHandle), *swapChainManager.GetContext(mainEditorWindowHandle));
             renderer.BeginFrame(graphics.GetCommandList(), graphics.GetSRVHeap());
