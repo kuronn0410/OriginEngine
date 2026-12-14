@@ -223,6 +223,7 @@
     <ClInclude Include="Engine\Include\Window\WindowEventType.h" />
     <ClInclude Include="Engine\Include\Window\WindowHandle.h" />
     <ClInclude Include="Engine\Include\Window\WindowManager.h" />
+    <ClInclude Include="Engine\Include\Renderer\Light\DirectionalLight.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="docs\improvement-log.md">
