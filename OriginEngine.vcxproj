@@ -151,6 +151,8 @@
     <ClCompile Include="Engine\Source\Graphics\OffscreenRenderTargetManager.cpp" />
     <ClCompile Include="Engine\Source\Graphics\SwapChainContext.cpp" />
     <ClCompile Include="Engine\Source\Graphics\SwapChainManager.cpp" />
+    <ClCompile Include="Engine\Source\Performance\PerformanceGlobals.cpp" />
+    <ClCompile Include="Engine\Source\Performance\PerformanceMonitor.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Camera\Camera.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Mesh\Mesh.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Model\ObjLoader.cpp" />
@@ -165,6 +167,9 @@
     <ClCompile Include="Engine\Source\Graphics\Graphics.cpp" />
     <ClCompile Include="Engine\Source\Scenes\Scene.cpp" />
     <ClCompile Include="Engine\Source\Scenes\SceneObjectManager.cpp" />
+    <ClCompile Include="Engine\Source\Time\FrameTimer.cpp" />
+    <ClCompile Include="Engine\Source\Time\Stopwatch.cpp" />
+    <ClCompile Include="Engine\Source\Time\GPUTimer.cpp" />
     <ClCompile Include="Engine\Source\Window\Window.cpp" />
     <ClCompile Include="Engine\Source\Scenes\SceneChangeRequest.cpp" />
     <ClCompile Include="Engine\Source\Window\WindowManager.cpp" />
@@ -180,6 +185,10 @@
     <ClInclude Include="Engine\Include\Graphics\SwapChainContext.h" />
     <ClInclude Include="Engine\Include\Graphics\SwapChainManager.h" />
     <ClInclude Include="Engine\Include\Math\Vector2.h" />
+    <ClInclude Include="Engine\Include\Performance\PerformanceData.h" />
+    <ClInclude Include="Engine\Include\Performance\PerformanceGlobals.h" />
+    <ClInclude Include="Engine\Include\Performance\PerformanceMonitor.h" />
+    <ClInclude Include="Engine\Include\Performance\ProcessTimeData.h" />
     <ClInclude Include="Engine\Include\Renderer\Camera\Camera.h" />
     <ClInclude Include="Engine\Include\Graphics\Color.h" />
     <ClInclude Include="Engine\Include\Graphics\Graphics.h" />
@@ -216,6 +225,9 @@
     <ClInclude Include="Engine\Include\Scenes\SceneObjectEntry.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneObjectManager.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneType.h" />
+    <ClInclude Include="Engine\Include\Time\FrameTimer.h" />
+    <ClInclude Include="Engine\Include\Time\GPUTimer.h" />
+    <ClInclude Include="Engine\Include\Time\Stopwatch.h" />
     <ClInclude Include="Engine\Include\Window\Window.h" />
     <ClInclude Include="Engine\Include\Scenes\SceneChangeRequest.h" />
     <ClInclude Include="Engine\Include\Window\WindowDesc.h" />

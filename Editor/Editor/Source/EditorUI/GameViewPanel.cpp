@@ -1,11 +1,15 @@
 #include "Include/EditorUI/GameViewPanel.h"
 #include "External/imgui/imgui.h"
+#include "Include/Performance/PerformanceGlobals.h"
+#include "Include/Time/Stopwatch.h"
 #include <d3d12.h>
+
 namespace Origin::Editor
 {
 	bool GameViewPanel::Initialize()
 	{
 		offscreenHandle_ = gameContext_.offscreenRenderTargetManager->CreateOffscreenRenderTarget(680, 380);
+		Origin::g_PerformanceMonitor.AddProcessTimeData("Game View Rendering");
 		return true;
 	}
 	void GameViewPanel::RenderOffscreen()
@@ -18,10 +22,12 @@ namespace Origin::Editor
 			return;
 		}
 		//一時的な再生状態の管理
+		
 		if (isPlaying_)
 		{
 			gameContext_.sceneManager->Update();
 		}
+		stopwatch_.Start();// パフォーマンス計測開始
 		// ③ graphics_.BeginOffscreenRender()
 		graphics_.BeginOffscreenRender(*offscreenRenderTarget);
 		//gameContext_.renderer->BeginFrame(graphics_.GetCommandList(), graphics_.GetSRVHeap());
@@ -29,6 +35,8 @@ namespace Origin::Editor
 		gameContext_.sceneManager->Render(*gameContext_.renderer);
 		// ④ graphics_.EndOffscreenRender()
 		graphics_.EndOffscreenRender(*offscreenRenderTarget);
+		stopwatch_.Stop();
+		Origin::g_PerformanceMonitor.RegisterProcessTimeData("Game View Rendering", stopwatch_.GetElapsedMs());
 	}
 	void GameViewPanel::Draw()
 	{

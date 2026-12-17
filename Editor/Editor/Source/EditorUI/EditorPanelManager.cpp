@@ -10,11 +10,14 @@
 #include "Include/EditorUI/SceneEditorPanel.h"
 #include "Include/EditorUI/DesignSupportPanel.h"
 #include "Include/EditorUI/ProjectPanel.h"
+#include "Include/EditorUI/PerformancePanel.h"
+#include "Include/Performance/PerformanceData.h"
 /*=============*/
 #include "Include/EditorUI/GameContext.h"
 #include "Include/Graphics/Graphics.h"
 #include "Include/Graphics/OffscreenRenderTargetManager.h"
 #include "Include/EditorUI/IOffscreenRenderable.h"
+#include "Include/Performance/PerformanceGlobals.h"
 #include <memory>
 #include <algorithm>
 namespace Origin::Editor
@@ -27,12 +30,14 @@ namespace Origin::Editor
 	{
 		panels_.push_back(std::make_unique<DesignSupportPanel>(projectManager));
 		panels_.push_back(std::make_unique<ProjectPanel>(projectManager, gameModuleLoader));
+		panels_.push_back(std::make_unique<PerformancePanel>(Origin::g_PerformanceMonitor.GetPerformanceData()));
 		for (size_t i = 0; i < panels_.size(); ++i)
 		{
 			panels_[i]->Initialize();
 		}
 		AddDrawPanel(0);
 		AddDrawPanel(1);
+		AddDrawPanel(2);
 
 
 		return true;

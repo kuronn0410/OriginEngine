@@ -5,6 +5,7 @@
 #include "Include/Graphics/OffscreenRenderTargetManager.h"
 #include "Include/Graphics/OffscreenHandle.h" 
 #include "Include/EditorUI/IOffscreenRenderable.h"
+#include "Include/Time/Stopwatch.h"
 namespace Origin::Editor
 {
 	class GameViewPanel : 
@@ -26,5 +27,6 @@ namespace Origin::Editor
 		OffscreenHandle offscreenHandle_;
         Graphics& graphics_;
         bool isPlaying_ = false;
+        Stopwatch stopwatch_;
     };
 }

@@ -6,6 +6,7 @@
 #include "Include/GameModuleLoader/GameModuleLoader.h"
 #include "Include/EditorUI/GameContext.h"
 #include "Include/Graphics/OffscreenRenderTargetManager.h"
+#include "Include/Performance/PerformanceData.h"
 #include "Include/EditorUI/IOffscreenRenderable.h"
 #include "External/imgui/imgui.h"
 #include <vector>

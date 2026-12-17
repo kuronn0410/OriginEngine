@@ -21,8 +21,11 @@
 #include "Include/EditorUI/GameContext.h"
 #include "Include/Editor.h"
 #include <sal.h>
-/*----テスト----*/
-#include "include/SceneEditing/SceneSerializer.h"
+/*---計測---*/
+#include "Include/Time/FrameTimer.h"
+#include "Include/Performance/PerformanceGlobals.h"
+#include "Include/Time/GPUTimer.h"
+#include <iostream>
 
 
 int WINAPI WinMain(
@@ -67,6 +70,7 @@ int WINAPI WinMain(
    
 
     Origin::SceneSerializer sceneSerializer;
+
 
     Origin::Editor::Editor editor(graphics, windowManager, sceneSerializer);
     if(!editor.Initialize(
@@ -116,6 +120,15 @@ int WINAPI WinMain(
 
     renderer.SetResourceManager(resourceManager);
 
+	Origin::GPUTimer gpuTimer;
+	gpuTimer.Initialize(
+		graphics.GetDevice(),
+		graphics.GetCommandList(),
+		graphics.GetCommandQueue()
+	);
+	Origin::g_PerformanceMonitor.AddGPUTimeData("Editor");
+	Origin::FrameTimer frameTimer;
+    frameTimer.Start();
     if (!graphics.EndCommands())
     {
         return -1;
@@ -162,18 +175,35 @@ int WINAPI WinMain(
         }
 
         // 前フレームのボタン操作を、描画開始前に処理する
+        
+	
         editor.Update();
 
         if (windowManager.Exists(editorWindowHandle))
         {
             graphics.BeginCommands();
+            // GPU計測開始
+            gpuTimer.Start();
 			editor.RenderOffscreen();
             graphics.BeginWindowRender(Color(1.0f, 0.0f, 0.0f, 1.0f), windowManager.GetHwnd(editorWindowHandle), *swapChainManager.GetContext(editorWindowHandle));
             editor.Draw();
             graphics.EndWindowRender(*swapChainManager.GetContext(editorWindowHandle));
-			graphics.EndCommands();
-            graphics.Present(*swapChainManager.GetContext(editorWindowHandle));
+			
+            // GPU計測終了
+            gpuTimer.Stop();
+            // 計測結果の転送命令を記録
+            gpuTimer.Resolve();
+            // GPUで命令を実行・完了待機
+            if (graphics.EndCommands())
+            {
+                // GPUの計測結果を取得
+                const float gpuTimeMs = gpuTimer.GetElapsedMs();
+                Origin::g_PerformanceMonitor.RegisterGPUTimeData("Editor", gpuTimeMs);
+                graphics.Present(*swapChainManager.GetContext(editorWindowHandle));
+            }
         }
+		frameTimer.Update();
+		Origin::g_PerformanceMonitor.RegisterFrameTime(frameTimer.GetFrameTimeMs());
     }
    
 

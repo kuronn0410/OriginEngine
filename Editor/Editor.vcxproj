@@ -163,6 +163,7 @@
     <ClInclude Include="Editor\Include\EditorUI\IEditorPanel.h" />
     <ClInclude Include="Editor\Include\EditorUI\ImGuiDocking.h" />
     <ClInclude Include="Editor\Include\EditorUI\IOffscreenRenderable.h" />
+    <ClInclude Include="Editor\Include\EditorUI\PerformancePanel.h" />
     <ClInclude Include="Editor\Include\EditorUI\ProjectPanel.h" />
     <ClInclude Include="Editor\Include\EditorUI\SceneEditorPanel.h" />
     <ClInclude Include="Editor\Include\EditorUI\SceneViewPanel.h" />
@@ -188,6 +189,7 @@
     <ClCompile Include="Editor\Source\EditorUI\EditorPanelManager.cpp" />
     <ClCompile Include="Editor\Source\EditorUI\GameViewPanel.cpp" />
     <ClCompile Include="Editor\Source\EditorUI\ImGuiDocking.cpp" />
+    <ClCompile Include="Editor\Source\EditorUI\PerformancePanel.cpp" />
     <ClCompile Include="Editor\Source\EditorUI\ProjectPanel.cpp" />
     <ClCompile Include="Editor\Source\EditorUI\SceneEditorPanel.cpp" />
     <ClCompile Include="Editor\Source\EditorUI\SceneViewPanel.cpp" />
