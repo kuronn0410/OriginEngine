@@ -290,6 +290,10 @@
       <SubType>
       </SubType>
     </None>
+    <None Include="Engine\docs\Renderer\RenderingPerformanceLog.md">
+      <SubType>
+      </SubType>
+    </None>
     <None Include="Engine\docs\Renderer\Texture.md">
       <SubType>
       </SubType>

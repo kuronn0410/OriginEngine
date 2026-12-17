@@ -306,6 +306,7 @@
     <None Include="Engine\docs\Renderer\3d\3DModel.md" />
     <None Include="docs\README.md" />
     <None Include="docs\improvement-log.md" />
+    <None Include="Engine\docs\Renderer\RenderingPerformanceLog.md" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Engine\Shader\BasicVS.hlsl" />
