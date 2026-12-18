@@ -157,6 +157,7 @@
     <ClCompile Include="Engine\Source\Renderer\Mesh\Mesh.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Model\ObjLoader.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Object\Object.cpp" />
+    <ClCompile Include="Engine\Source\Renderer\Render\GraphicsPipeline.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Render\Renderer.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Resource\ResourceManager.cpp" />
     <ClCompile Include="Engine\Source\Renderer\Render\ShaderCompiler.cpp" />
@@ -200,6 +201,7 @@
     <ClInclude Include="Engine\Include\Renderer\Model\ObjLoader.h" />
     <ClInclude Include="Engine\Include\Renderer\Model\ObjVertexIndex.h" />
     <ClInclude Include="Engine\Include\Renderer\Object\RenderObject.h" />
+    <ClInclude Include="Engine\Include\Renderer\Render\GraphicsPipeline.h" />
     <ClInclude Include="Engine\Include\Renderer\Resource\IResourceRegistry.h" />
     <ClInclude Include="Engine\Include\Renderer\Mesh\Mesh.h" />
     <ClInclude Include="Engine\Include\Renderer\Mesh\MeshHandle.h" />
