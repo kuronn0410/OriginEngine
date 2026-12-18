@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <Windows.h>
 #include "include/Renderer/Object/Object.h"
+#include "Include/Renderer/Render/GraphicsPipeline.h"
 
 
 
@@ -23,7 +24,7 @@ namespace Origin
 	class Renderer
 	{
 	public:
-		bool Initialize(ShaderCompiler& shaderCompiler, ID3D12Device& device);
+		bool Initialize(ID3D12Device& device);
 		void BeginFrame(ID3D12GraphicsCommandList* commandList, ID3D12DescriptorHeap* srvHeap);
 		void Draw(const Object& object);
 		void  SetResourceManager(Origin::ResourceManager& resourceManager)
@@ -34,16 +35,13 @@ namespace Origin
 		{
 			camera_ = &camera;
 		}
+
+		void SetGraphicsPipeline(GraphicsPipeline& graphicsPipeline)
+		{
+			graphicsPipeline_ = &graphicsPipeline;
+		}
 	private:
-		bool CreateRootSignature(ID3D12Device& device);
-		bool CreatePipelineState(
-			ID3D12Device& device,
-			IDxcBlob& vertexShader,
-			IDxcBlob& pixelShader
-		);
 		bool CreateWorldConstantBuffer(ID3D12Device& device);
-		Microsoft::WRL::ComPtr<ID3D12PipelineState> pipelineState_;
-		Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature_;
 		ID3D12GraphicsCommandList* commandList_ = nullptr;
 		ID3D12DescriptorHeap* srvHeap_ = nullptr;
 		Origin::ResourceManager* resourceManager_ = nullptr;
@@ -55,5 +53,6 @@ namespace Origin
 
 		// カメラの参照を保持するためのポインタ
 		const Camera* camera_ = nullptr;
+		GraphicsPipeline* graphicsPipeline_ = nullptr;
 	};
 }

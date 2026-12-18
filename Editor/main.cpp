@@ -1,4 +1,5 @@
 #include <Windows.h>
+#include <filesystem>
 #include "Include/Graphics/Graphics.h"
 #include "Include/Window/Window.h"
 /*--シーン編集--*/
@@ -9,6 +10,7 @@
 #include "include/Renderer/Render/Renderer.h"
 #include "include/Renderer/Render/ShaderCompiler.h"
 #include "include/Graphics/Color.h"
+#include "include/Renderer/Render/GraphicsPipeline.h"
 //#include "GameMain.h"
 #include "Include/Renderer/Resource/ResourceManager.h"
 /*--Window・SwapChain---*/
@@ -92,11 +94,41 @@ int WINAPI WinMain(
 	{
 		return -1;
 	}
+    std::cout << std::filesystem::current_path() << std::endl;
+    bool found = std::filesystem::exists(
+        L"Engine/Shader/BasicVS.hlsl"
+    );
+
+    auto vertexShader =
+        shaderCompiler.CompileFromFile(
+            L"Engine/Shader/BasicVS.hlsl",
+            L"vs_6_0"
+        );
+
+    auto pixelShader =
+        shaderCompiler.CompileFromFile(
+            L"Engine/Shader/BasicPS.hlsl",
+            L"ps_6_0"
+        );
+
+    if (!vertexShader || !pixelShader)
+    {
+        return -1;
+    }
+    Origin::GraphicsPipeline graphicsPipeline;
+    if (!graphicsPipeline.Initialize(*graphics.GetDevice(), *vertexShader.Get(), *pixelShader.Get()))
+    {
+        return -1;
+    }
+
 	Origin::Renderer renderer;
-    if (!renderer.Initialize(shaderCompiler, *graphics.GetDevice()))
+	
+    if (!renderer.Initialize(*graphics.GetDevice()))
     {
 		return -1;
     }
+    renderer.SetGraphicsPipeline(graphicsPipeline);
+
     
     
 
