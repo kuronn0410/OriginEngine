@@ -128,11 +128,16 @@ int WINAPI WinMain(
     //        L"ps_6_0"
     //    );
 
+     //auto pixelShader =
+     //   shaderCompiler.CompileFromFile(
+     //       L"Engine/Shader/NormalVisualizationPS/NormalVisualizationPS.hlsl",
+     //       L"ps_6_0"
+     //   );
      auto pixelShader =
-        shaderCompiler.CompileFromFile(
-            L"Engine/Shader/NormalVisualizationPS/NormalVisualizationPS.hlsl",
-            L"ps_6_0"
-        );
+         shaderCompiler.CompileFromFile(
+             L"Engine/Shader/LambertPS/LambertTexturePS.hlsl",
+             L"ps_6_0"
+         );
     if (!vertexShader || !pixelShader)
     {
         return -1;

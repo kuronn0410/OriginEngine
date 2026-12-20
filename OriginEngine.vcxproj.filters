@@ -321,5 +321,7 @@
     <FxCompile Include="Engine\Shader\UVVisualizationPS\UVVisualizationPS.hlsl" />
     <FxCompile Include="Engine\Shader\NormalVisualizationPS\NormalVisualizationPS.hlsl" />
     <FxCompile Include="Engine\Shader\WorldNormalVS\WorldNormalVS.hlsl" />
+    <FxCompile Include="Engine\Shader\LambertPS\LambertPS.hlsl" />
+    <FxCompile Include="Engine\Shader\LambertPS\LambertTexturePS.hlsl" />
   </ItemGroup>
 </Project>
