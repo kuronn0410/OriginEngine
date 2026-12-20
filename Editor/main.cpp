@@ -99,18 +99,40 @@ int WINAPI WinMain(
         L"Engine/Shader/BasicVS.hlsl"
     );
 
+    //auto vertexShader =
+    //    shaderCompiler.CompileFromFile(
+    //        L"Engine/Shader/BasicVS.hlsl",
+    //        L"vs_6_0"
+    //    );
     auto vertexShader =
         shaderCompiler.CompileFromFile(
-            L"Engine/Shader/BasicVS.hlsl",
+            L"Engine/Shader/WorldNormalVS/WorldNormalVS.hlsl",
             L"vs_6_0"
         );
+	//通常のピクセルシェーダー
+    //auto pixelShader =
+    //    shaderCompiler.CompileFromFile(
+    //        L"Engine/Shader/BasicPS.hlsl",
+    //        L"ps_6_0"
+    //    );
+    
+	//赤色で塗りつぶすピクセルシェーダー
+    //auto pixelShader =
+    //    shaderCompiler.CompileFromFile(
+    //        L"Engine/Shader/SolidColorPS/SolidColorPS.hlsl",
+    //        L"ps_6_0"
+    //    );
+    //auto pixelShader =
+    //    shaderCompiler.CompileFromFile(
+    //        L"Engine/Shader/UVVisualizationPS/UVVisualizationPS.hlsl",
+    //        L"ps_6_0"
+    //    );
 
-    auto pixelShader =
+     auto pixelShader =
         shaderCompiler.CompileFromFile(
-            L"Engine/Shader/BasicPS.hlsl",
+            L"Engine/Shader/NormalVisualizationPS/NormalVisualizationPS.hlsl",
             L"ps_6_0"
         );
-
     if (!vertexShader || !pixelShader)
     {
         return -1;

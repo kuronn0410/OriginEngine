@@ -317,5 +317,9 @@
   <ItemGroup>
     <FxCompile Include="Engine\Shader\BasicVS.hlsl" />
     <FxCompile Include="Engine\Shader\BasicPS.hlsl" />
+    <FxCompile Include="Engine\Shader\SolidColorPS\SolidColorPS.hlsl" />
+    <FxCompile Include="Engine\Shader\UVVisualizationPS\UVVisualizationPS.hlsl" />
+    <FxCompile Include="Engine\Shader\NormalVisualizationPS\NormalVisualizationPS.hlsl" />
+    <FxCompile Include="Engine\Shader\WorldNormalVS\WorldNormalVS.hlsl" />
   </ItemGroup>
 </Project>
